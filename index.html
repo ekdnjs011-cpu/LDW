@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON ANGLER // 네온 픽셀 낚시</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scanlines"></div>
+
+  <header class="topbar">
+    <h1 class="logo glitch" data-text="NEON ANGLER">NEON ANGLER</h1>
+    <p class="subtitle">// FACE + HAND CONTROLLED PIXEL FISHING</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- ================= LEFT : MAP SELECT ================= -->
+    <section class="panel maps-panel">
+      <h2 class="panel-title">▸ SELECT MAP</h2>
+      <div class="map-list" id="mapList"><!-- maps injected by JS --></div>
+
+      <button class="start-btn" id="startBtn">
+        <span>▶ START DIVE</span>
+      </button>
+      <p class="hint" id="modeHint">맵을 고르고 바로 미니게임을 체험해보세요</p>
+    </section>
+
+    <!-- ================= CENTER : GAME ================= -->
+    <section class="panel game-panel">
+      <div class="stage-wrap">
+        <canvas id="game" width="320" height="262"></canvas>
+        <div class="stage-overlay" id="stageOverlay"></div>
+        <div class="score-tag">
+          <span class="score-label">SCORE</span>
+          <span class="score-num" id="scoreNum">0</span>
+        </div>
+        <div class="combo-tag" id="comboTag"></div>
+      </div>
+
+      <div class="collection">
+        <h3 class="panel-title">▸ CATCH LOG</h3>
+        <div class="collection-grid" id="collectionGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= RIGHT : CAM + STATUS ================= -->
+    <section class="panel cam-panel">
+      <h2 class="panel-title">▸ TRACKER</h2>
+
+      <div class="cam-wrap">
+        <video id="cam" autoplay playsinline muted></video>
+        <canvas id="overlay" class="cam-overlay" width="240" height="180"></canvas>
+        <div class="cam-status" id="camStatus">CAMERA OFF</div>
+      </div>
+
+      <button class="cam-btn" id="camBtn">◉ ENABLE CAMERA</button>
+
+      <div class="status-grid">
+        <div class="status-row">
+          <span class="status-key">HEAD</span>
+          <span class="status-val" id="headVal">—</span>
+        </div>
+        <div class="status-row">
+          <span class="status-key">HAND</span>
+          <span class="status-val" id="handVal">—</span>
+        </div>
+        <div class="status-row">
+          <span class="status-key">FACE</span>
+          <span class="status-val" id="faceVal">—</span>
+        </div>
+        <div class="status-row">
+          <span class="status-key">LINE</span>
+          <span class="status-val" id="lineVal">UP</span>
+        </div>
+      </div>
+
+      <div class="legend">
+        <p class="legend-title">CONTROLS</p>
+        <ul>
+          <li><b>고개 ◀ ▶</b> 낚싯대 이동</li>
+          <li><b>고개 ▲</b> 줄 올리기 / <b>▼</b> 줄 던지기</li>
+          <li><b>주먹 ✊</b> 물고기 잡기 / <b>손바닥 ✋</b> 줄 풀기</li>
+          <li><b>손 흔들기 〰</b> 물고기 유인 파동</li>
+          <li><b>😀 미소</b> 출현↑ / <b>😲 놀람</b> 희귀종</li>
+          <li><b style="color:#ff6b6b">💣 SEA MINE</b> 잡으면 폭발! 주변 물고기 몰살 -60</li>
+        </ul>
+        <p class="legend-kbd">NO CAM? 키보드: A/D · W/S · J/K · Space</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= BOTTOM DOCK ================= -->
+  <section class="dock">
+    <div class="panel dock-cell">
+      <h3 class="panel-title">▸ STATS</h3>
+      <div class="stat-grid">
+        <div class="stat"><span class="stat-num" id="statTotal">0</span><span class="stat-key">TOTAL CATCH</span></div>
+        <div class="stat"><span class="stat-num" id="statSpecies">0/5</span><span class="stat-key">SPECIES</span></div>
+        <div class="stat"><span class="stat-num" id="statBest">0</span><span class="stat-key">BEST HIT</span></div>
+        <div class="stat"><span class="stat-num danger" id="statMines">0</span><span class="stat-key">MINES HIT</span></div>
+      </div>
+    </div>
+
+    <div class="panel dock-cell">
+      <h3 class="panel-title">▸ MISSIONS</h3>
+      <div id="missionList" class="mission-list"></div>
+    </div>
+  </section>
+
+  <div class="ticker-bar">
+    <div class="ticker" id="ticker">
+      ★ 고개로 낚싯대를 움직이고 주먹으로 물고기를 낚아채세요 ★ 미소를 지으면 물고기가 더 자주 출현 ★ 놀란 표정엔 희귀종 NEON KOI·DRAGON 등장 ★ 손을 흔들면 네온 파동으로 물고기 유인 ★ 빨간 SEA MINE은 절대 잡지 말 것! 손바닥을 펴서 놓아주세요 ★ 콤보를 이어가면 점수 배율 UP ★ HOT TRENCH는 폭탄이 더 자주 나옵니다 ★
+    </div>
+  </div>
+
+  <footer class="botbar">
+    <span id="fpsTag">·</span>
+    <span class="dim">mediapipe tasks-vision · pure html/css/js</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
